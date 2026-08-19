@@ -6,6 +6,10 @@ class LinkCtl < Formula
   url "https://files.pythonhosted.org/packages/ea/bb/efcf2451c56545efc3df5bda42df088d34219848daa1419829173bebe872/link_ctl-2.2.0.tar.gz"
   sha256 "077e244a3bf488602ad28f45cb5231695e339e659782a45ebed6ce7799b06f15"
   license "MIT"
+  # Packaging-only change to an already-released sdist: bump the revision
+  # so existing installs actually upgrade on `brew update && brew upgrade`.
+  # scripts/update_formula.py drops this line when the version changes.
+  revision 1
 
   # Unversioned dependency on purpose: the venv is built against whatever
   # Python the `python3` alias currently points at, so the formula does not

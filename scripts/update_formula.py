@@ -41,6 +41,15 @@ def update_formula(formula_path: str, sdist_url: str, sdist_sha256: str) -> None
         new, count=1, flags=re.MULTILINE,
     )
 
+    # A new upstream version resets the packaging revision — leaving a stale
+    # `revision N` behind would version the next release as X.Y.Z_N. Take the
+    # comment block attached to it along with the line it explains.
+    new = re.sub(
+        r"^(?:  #.*\n)*  revision \d+\n",
+        "",
+        new, count=1, flags=re.MULTILINE,
+    )
+
     if new == content:
         print("  Warning: formula unchanged — regex may not have matched", file=sys.stderr)
     else:
