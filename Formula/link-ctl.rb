@@ -3,13 +3,9 @@ class LinkCtl < Formula
 
   desc "CLI and Python library for the Insta360 Link webcam (USB-direct on macOS)"
   homepage "https://github.com/csmarshall/link-ctl"
-  url "https://files.pythonhosted.org/packages/ea/bb/efcf2451c56545efc3df5bda42df088d34219848daa1419829173bebe872/link_ctl-2.2.0.tar.gz"
-  sha256 "077e244a3bf488602ad28f45cb5231695e339e659782a45ebed6ce7799b06f15"
+  url "https://files.pythonhosted.org/packages/86/4a/989d1407a28a96b687f2467dfb67cc242d5b42fd0365223004e43ebfc009/link_ctl-2.2.1.tar.gz"
+  sha256 "4d4a0e8858403f559b6549e41168c102cf7ab8f682afa39413114f670f52d98b"
   license "MIT"
-  # Packaging-only change to an already-released sdist: bump the revision
-  # so existing installs actually upgrade on `brew update && brew upgrade`.
-  # scripts/update_formula.py drops this line when the version changes.
-  revision 1
 
   # Unversioned dependency on purpose: the venv is built against whatever
   # Python the `python3` alias currently points at, so the formula does not
